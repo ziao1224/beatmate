@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>拍档 · 节拍器与吉他调音</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-metro" viewBox="0 0 24 24"><path d="M9.2 3.8h5.6l3.1 16.4H6.1z"/><path d="M12 16.2l3.2-8.4"/><circle cx="14.9" cy="9.2" r="1.6"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M8.2 4v7.2a3.8 3.8 0 0 0 7.6 0V4"/><path d="M12 15v5"/><path d="M9.4 20h5.2"/></symbol>
+  <symbol id="i-drum" viewBox="0 0 24 24"><ellipse cx="12" cy="8.6" rx="7.4" ry="3.1"/><path d="M4.6 8.6v6.2c0 1.7 3.3 3.1 7.4 3.1s7.4-1.4 7.4-3.1V8.6"/><path d="M7.2 11l1.5 6.4M16.8 11l-1.5 6.4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.2 5.4v13.2L19 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.6" y="6.6" width="10.8" height="10.8" rx="2.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.2" y="3.4" width="5.6" height="10.4" rx="2.8"/><path d="M5.8 11.6a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.8v2.8"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#58CC02"/><path d="M19.6 12.5h8.8l4.6 23H15z" fill="#fff"/><path d="M24 31.5l4.6-14" stroke="#1CB0F6" stroke-width="3.2" stroke-linecap="round"/><circle cx="28.9" cy="16.2" r="3" fill="#1CB0F6"/></svg>
+    </div>
+    <div class="bt"><h1>拍档</h1><p class="sub">节拍器 · 吉他调音</p></div>
+  </div>
+  <button id="btnSettings" class="iconbtn" aria-label="设置"><svg class="ic"><use href="#i-gear"/></svg></button>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 节拍 ================= -->
+  <section id="view-metro" class="view on">
+    <div class="card hero">
+      <div class="bpm-row">
+        <button id="bpmDown" class="roundbtn" aria-label="减慢">−</button>
+        <div class="bpm-box">
+          <div id="bpmNum" class="bpm-num">120</div>
+          <div id="bpmName" class="tempo-pill">快板 · Allegro</div>
+        </div>
+        <button id="bpmUp" class="roundbtn" aria-label="加快">＋</button>
+      </div>
+      <input id="bpmSlider" class="slider" type="range" min="40" max="240" step="1" value="120" aria-label="速度">
+      <div class="scale"><span>40</span><span>90</span><span>140</span><span>190</span><span>240</span></div>
+    </div>
+
+    <div class="beats" id="beatDots" aria-hidden="true"></div>
+    <div class="subdots" id="subDots" aria-hidden="true"></div>
+
+    <button id="metroToggle" class="btn primary big">
+      <svg class="ic"><use id="metroIcon" href="#i-play"/></svg><span id="metroToggleTxt">开始</span>
+    </button>
+
+    <button id="tapBtn" class="btn glass wide tapbtn">👆 轻点测速</button>
+    <div id="tapHint" class="hint center" hidden></div>
+    <p class="hint center" id="speedHint" hidden>🚀 提速练习中：每 4 小节 +5 BPM</p>
+
+    <div class="card setcard">
+      <div class="setrow"><span class="sl">拍号</span><div class="chips" id="beatsChips"></div></div>
+      <div class="setrow"><span class="sl">细分</span><div class="chips" id="subdivChips"></div></div>
+      <div class="setrow"><span class="sl">音色</span><div class="chips" id="soundChips"></div></div>
+    </div>
+    <p class="hint center">长按 − / ＋ 可连续调速 · 拍号决定每小节拍数</p>
+  </section>
+
+  <!-- ================= 调音 ================= -->
+  <section id="view-tuner" class="view">
+    <div class="seg" id="instSeg">
+      <button class="segbtn on" data-inst="acoustic">🪵 木吉他</button>
+      <button class="segbtn" data-inst="electric">⚡ 电吉他</button>
+    </div>
+    <div class="hscroll" id="tuneChips"></div>
+
+    <div class="card tuner-card">
+      <div class="tnote">
+        <span id="tNote" class="tnote-letter">—</span><span id="tOct" class="tnote-oct"></span>
+        <span id="tBadge" class="tbadge" hidden>准了</span>
+      </div>
+      <div class="tstring" id="tString">点「开始调音」，拨响一根弦</div>
+      <div class="gauge">
+        <svg viewBox="0 0 320 176" class="gauge-svg" aria-hidden="true">
+          <path d="M 40 144 A 120 120 0 0 1 280 144" fill="none" stroke="#E5E5E5" stroke-width="20" stroke-linecap="round"/>
+          <path id="zoneArc" d="" fill="none" stroke="#D7FFB8" stroke-width="20" stroke-linecap="round"/>
+          <g id="ticks"></g>
+          <g id="needle" transform="rotate(0 160 144)">
+            <line id="needleLine" x1="160" y1="144" x2="160" y2="48" stroke="#4B4B4B" stroke-width="7" stroke-linecap="round"/>
+            <circle id="needleHub" cx="160" cy="144" r="12" fill="#4B4B4B"/>
+            <circle cx="160" cy="144" r="4.6" fill="#fff"/>
+          </g>
+        </svg>
+        <div class="glabels"><span>♭ 偏低</span><span>准</span><span>偏高 ♯</span></div>
+      </div>
+      <div class="freq-row"><span id="tFreq">— Hz</span><span id="tTarget">—</span></div>
+      <div class="tstatus" id="tStatus">未开始</div>
+    </div>
+
+    <button id="tunerToggle" class="btn primary big">
+      <svg class="ic"><use id="tunerIcon" href="#i-mic"/></svg><span id="tunerToggleTxt">开始调音</span>
+    </button>
+
+    <div class="card strcard">
+      <div class="strhead"><span>参考音</span><small>轻点弦名播放 · 自动识别弦号</small></div>
+      <div class="strings" id="stringChips"></div>
+    </div>
+    <p class="hint center">安静环境下拨响单根弦，手机靠近琴身收音更好；电吉他请用琴颈拾音器并关掉效果器。</p>
+  </section>
+
+  <!-- ================= 律动 ================= -->
+  <section id="view-groove" class="view">
+    <div class="vhead"><h2>风格伴奏</h2><p>13 种律动 · 鼓点 + 和弦扫弦</p></div>
+    <div class="hscroll" id="styleChips"></div>
+
+    <div class="card groove-card">
+      <div class="g-head"><b id="gName">流行 Pop</b><span class="meta" id="gMeta">4/4 · 96 BPM</span></div>
+      <div id="gGrid" class="pgrid"></div>
+      <div class="g-bpmrow">
+        <button id="gDown" class="roundbtn sm" aria-label="减慢">−</button>
+        <div class="gbpm"><b id="gBpm">96</b><small>BPM</small></div>
+        <button id="gUp" class="roundbtn sm" aria-label="加快">＋</button>
+      </div>
+      <input id="gSlider" class="slider" type="range" min="50" max="200" step="1" value="96" aria-label="律动速度">
+    </div>
+
+    <div class="gtoggles">
+      <button id="tgDrums" class="chip on">🥁 鼓点</button>
+      <button id="tgChords" class="chip on">🎸 扫弦</button>
+      <button id="tgClick" class="chip">🕒 节拍</button>
+    </div>
+
+    <button id="grooveToggle" class="btn primary big">
+      <svg class="ic"><use id="grooveIcon" href="#i-play"/></svg><span id="grooveToggleTxt">开始律动</span>
+    </button>
+    <p class="hint center" id="gDesc"></p>
+  </section>
+
+</main>
+
+<nav class="tabbar" id="tabbar" style="--i:0" aria-label="主导航">
+  <span class="lens"></span>
+  <button data-v="metro" class="on"><svg class="ic"><use href="#i-metro"/></svg><span>节拍</span></button>
+  <button data-v="tuner"><svg class="ic"><use href="#i-tune"/></svg><span>调音</span></button>
+  <button data-v="groove"><svg class="ic"><use href="#i-drum"/></svg><span>律动</span></button>
+</nav>
+
+<div class="sheet" id="settingsSheet">
+  <div class="panel">
+    <div class="grab"></div>
+    <h3 class="sheet-title">设置</h3>
+    <div class="srow">
+      <div class="sl2"><b>音量</b><small>节拍器与伴奏的总音量</small></div>
+      <input id="volSlider" class="slider grow" type="range" min="0" max="100" step="1" value="80" aria-label="音量">
+    </div>
+    <div class="srow">
+      <div class="sl2"><b>首拍重音</b><small>每小节第 1 拍重读</small></div>
+      <button class="switch" id="swAccent" aria-label="首拍重音"></button>
+    </div>
+    <div class="srow">
+      <div class="sl2"><b>振动反馈</b><small>节拍落点时轻震一下</small></div>
+      <button class="switch" id="swVibrate" aria-label="振动反馈"></button>
+    </div>
+    <div class="srow">
+      <div class="sl2"><b>提速练习</b><small>每 4 小节 +5 BPM，最高 240</small></div>
+      <button class="switch" id="swSpeedUp" aria-label="提速练习"></button>
+    </div>
+    <div class="srow col">
+      <div class="sl2"><b>调音基准音</b><small>标准音 A4 = 440 Hz</small></div>
+      <div class="chips" id="a4Chips"></div>
+    </div>
+    <button class="btn glass wide" id="btnReset" style="margin-top:14px">恢复默认设置</button>
+    <p class="about">拍档 v1.0.1 · 离线节拍器 + 吉他调音<br>不联网、不收集任何数据</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

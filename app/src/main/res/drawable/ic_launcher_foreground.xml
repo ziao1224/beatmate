@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 节拍器机身 -->
+    <path android:pathData="M46.3,33.9 L61.7,33.9 L72.9,73.5 Q74.2,77.8 69.5,77.8 L38.5,77.8 Q33.8,77.8 35.1,73.5 Z"
+        android:fillColor="#FFFFFF" />
+    <!-- 摆杆 -->
+    <path android:pathData="M54,68.3 L62.2,38.2"
+        android:strokeColor="#1CB0F6" android:strokeWidth="4.8"
+        android:strokeLineCap="round" />
+    <!-- 摆锤 -->
+    <path android:pathData="M62.2,42.5 m-5.2,0 a5.2,5.2 0 1,0 10.4,0 a5.2,5.2 0 1,0 -10.4,0"
+        android:fillColor="#1CB0F6" />
+    <!-- 机身刻度点 -->
+    <path android:pathData="M43.7,55.4 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0"
+        android:fillColor="#58CC02" />
+    <path android:pathData="M64.3,55.4 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0"
+        android:fillColor="#58CC02" />
+</vector>

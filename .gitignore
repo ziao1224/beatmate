@@ -1,0 +1,22 @@
+# Gradle / build outputs
+.gradle/
+build/
+app/build/
+*.log
+
+# Local machine config & signing secrets
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iml
+captures/
+.DS_Store
+
+# Local test harness, caches
+/probe/
+__pycache__/
+*.pyc
